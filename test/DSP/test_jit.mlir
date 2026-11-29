@@ -23,8 +23,12 @@
 func.func private @verify_dct_result_f32(tensor<8x8xf32>) -> i32
 func.func private @verify_dct_result_f64(tensor<8x8xf64>) -> i32
 
-    // Call our custom DSP dialect operation.
-    %dct_result = dsp.dct %cst_input : tensor<8x8xf32>
+// 2. Define main() to run and verify both f32 and f64 in a single execution.
+func.func @main() -> i32 {
+    // --- Test 1: f32 (single precision) ---
+    %cst_input_f32 = arith.constant dense<1.0> : tensor<8x8xf32>
+    %dct_result_f32 = dsp.dct %cst_input_f32 : tensor<8x8xf32>
+    %exit_f32 = func.call @verify_dct_result_f32(%dct_result_f32) : (tensor<8x8xf32>) -> i32
 
     // Call the external C function to verify the mathematical result.
     %exit_code = func.call @verify_dct_result(%dct_result) : (tensor<8x8xf32>) -> i32
