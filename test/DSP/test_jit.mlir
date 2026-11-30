@@ -30,8 +30,10 @@ func.func @main() -> i32 {
     %dct_result_f32 = dsp.dct %cst_input_f32 : tensor<8x8xf32>
     %exit_f32 = func.call @verify_dct_result_f32(%dct_result_f32) : (tensor<8x8xf32>) -> i32
 
-    // Call the external C function to verify the mathematical result.
-    %exit_code = func.call @verify_dct_result(%dct_result) : (tensor<8x8xf32>) -> i32
+    // --- Test 2: f64 (double precision) ---
+    %cst_input_f64 = arith.constant dense<1.0> : tensor<8x8xf64>
+    %dct_result_f64 = dsp.dct %cst_input_f64 : tensor<8x8xf64>
+    %exit_f64 = func.call @verify_dct_result_f64(%dct_result_f64) : (tensor<8x8xf64>) -> i32
 
     // CHECK: VERIFICATION_SUCCESS
     return %exit_code : i32
