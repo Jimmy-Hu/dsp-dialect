@@ -35,6 +35,8 @@ func.func @main() -> i32 {
     %dct_result_f64 = dsp.dct %cst_input_f64 : tensor<8x8xf64>
     %exit_f64 = func.call @verify_dct_result_f64(%dct_result_f64) : (tensor<8x8xf64>) -> i32
 
-    // CHECK: VERIFICATION_SUCCESS
+    // Combine both exit codes via bitwise OR:
+    // returns 0 ONLY if both f32 and f64 verifications succeeded.
+    %exit_code = arith.ori %exit_f32, %exit_f64 : i32
     return %exit_code : i32
 }
