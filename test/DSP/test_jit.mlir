@@ -40,3 +40,8 @@ func.func @main() -> i32 {
     %exit_code = arith.ori %exit_f32, %exit_f64 : i32
     return %exit_code : i32
 }
+
+// 3. Verify that both precision paths passed and main() returned 0.
+// CHECK: VERIFICATION_F32_SUCCESS
+// CHECK-NEXT: VERIFICATION_F64_SUCCESS
+// CHECK-NEXT: 0
